@@ -67,6 +67,7 @@ package com.projeto.croche.dao {
         - PostagemDAO()
         + {static} PostagemDAO getInstance()
         + void salvarPostagem(Long usuarioId, String imagemURL, String legenda)
+        + void salvarPostagem(Postagem postagem)
     }
 
     class CurtidaDAO {
@@ -85,6 +86,10 @@ package com.projeto.croche.service {
 
     class AuthService {
         + void autenticarUsuario(String email, String senha)
+    }
+
+    class PostagemService {
+        + void criarPostagem(Postagem postagem)
     }
 }
 
