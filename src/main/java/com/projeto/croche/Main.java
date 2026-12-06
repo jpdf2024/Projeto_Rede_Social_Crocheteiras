@@ -35,7 +35,7 @@ public class Main {
             switch (opcao) {
                 case 1 -> cadastrarUsuario(scanner);
                 case 2 -> fazerNovaPostagem(scanner);
-                case 3 -> System.out.println("-> Aqui você listaria os dados vindos do SQLite.");
+                case 3 -> listarPostagens();
                 case 0 -> System.out.println("Encerrando o sistema...");
                 default -> System.out.println("Opção inválida!");
             }
@@ -88,5 +88,10 @@ public class Main {
         Postagem postagem = new Postagem(null, autor, imagemUrl, legenda);
         new PostagemService().criarPostagem(postagem);
         System.out.println("Postagem criada por: " + postagem.getAutor().getNome());
+    }
+
+    public static void listarPostagens() {
+        PostagemService postagemService = new PostagemService();
+        postagemService.listarPostagens();
     }
 }

@@ -51,4 +51,31 @@ public class PostagemDAO {
                 postagem.getImagemUrl(),
                 postagem.getLegenda());
     }
+    public void listarPostagens() {
+        // Lógica para listar as postagens do banco de dados
+        System.out.println("Listando postagens...");
+
+        try (Connection connection = DatabaseManager.conectar();
+                PreparedStatement statement = connection.prepareStatement(
+                        "SELECT p.id, p.imagem_url, p.legenda, u.nome AS autor_nome " +
+                                "FROM postagens p " +
+                                "JOIN usuarios u ON p.usuario_id = u.id")) {
+
+            var resultSet = statement.executeQuery();
+            while (resultSet.next()) {
+                Long id = resultSet.getLong("id");
+                String imagemUrl = resultSet.getString("imagem_url");
+                String legenda = resultSet.getString("legenda");
+                String autorNome = resultSet.getString("autor_nome");
+
+                System.out.println("Postagem ID: " + id);
+                System.out.println("Imagem URL: " + imagemUrl);
+                System.out.println("Legenda: " + legenda);
+                System.out.println("Autor: " + autorNome);
+                System.out.println("---------------------------");
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Erro ao listar postagens", e);
+        }
+    }
 }

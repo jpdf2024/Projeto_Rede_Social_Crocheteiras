@@ -8,4 +8,9 @@ public class PostagemService {
     public void criarPostagem(Postagem postagem) {
         PostagemDAO.getInstance().salvarPostagem(postagem);
     }
+
+    public void listarPostagens() {
+        PostagemDAO postagemDAO = PostagemDAO.getInstance();
+        postagemDAO.listarPostagens();
+    }
 }
