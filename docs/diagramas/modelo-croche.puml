@@ -127,5 +127,6 @@ PostagemDAO ..> DatabaseManager : conecta via
 CurtidaDAO ..> DatabaseManager : conecta via
 AuthService ..> DatabaseManager : consulta
 Postagem ..> ServicoDeUpload : gerencia caminho
+PostagemDAO ..> Postagem : usa >
 
 @enduml
