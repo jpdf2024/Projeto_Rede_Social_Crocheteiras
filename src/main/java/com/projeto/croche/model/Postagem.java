@@ -124,6 +124,31 @@ public class Postagem {
         }
     }
 
+    /* sugerido Gemini 08/12/2026 --> para além de validar se o arquivo existe, também valida se é uma imagem com extensão válida
+    
+    private boolean isArquivoLocalValido(String caminho) {
+        if (caminho == null || caminho.isBlank()) {
+            return false;
+        }
+        try {
+            Path path = Paths.get(caminho.trim());
+            if (!Files.exists(path) || !Files.isRegularFile(path)) {
+                return false;
+            }
+            String nomeMinusculo = path.getFileName().toString().toLowerCase();
+            return nomeMinusculo.endsWith(".png")
+                    || nomeMinusculo.endsWith(".jpg")
+                    || nomeMinusculo.endsWith(".jpeg")
+                    || nomeMinusculo.endsWith(".webp");
+        } catch (Exception e) {
+            return false;
+        }
+    } 
+    
+    
+    
+    */
+
     public String getLegenda() {
         return legenda;
     }
